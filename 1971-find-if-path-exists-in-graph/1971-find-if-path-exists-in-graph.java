@@ -4,25 +4,27 @@ class Solution {
         for (int i = 0; i < n; i++) {
             adj.add(new ArrayList<>());
         }
-        for (int i = 0; i < edges.length; i++) {
-            int u = edges[i][0];
-            int v = edges[i][1];
+        for (int[] edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
             adj.get(u).add(v);
             adj.get(v).add(u);
         }
         boolean[] visited = new boolean[n];
-        Queue<Integer> q = new LinkedList<>();
+        ArrayList<Integer> list = new ArrayList<>();
         visited[source] = true;
-        q.add(source);
-        while (!q.isEmpty()) {
-            int u = q.poll();
+        list.add(source);
+        int index = 0;
+        while (index < list.size()) {
+            int u = list.get(index);
+            index++;
             if (u == destination) {
                 return true;
             }
             for (int v : adj.get(u)) {
                 if (!visited[v]) {
                     visited[v] = true;
-                    q.add(v);
+                    list.add(v);
                 }
             }
         }
