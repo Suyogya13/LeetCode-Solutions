@@ -5,7 +5,7 @@ class Solution {
         solve(0,nums,new ArrayList<>(), ans);
         return ans;
     }
-    public void solve(int index,int[] nums,List<Integer> temp,List<List<Integer>> ans){
+    void solve(int index,int[] nums,List<Integer> temp,List<List<Integer>> ans){
         ans.add(new ArrayList<>(temp));
         for(int i=index;i<nums.length;i++){
             if(i>index&&nums[i]==nums[i-1]){
